@@ -1,38 +1,524 @@
-.App {
+/* Reset */
+* {
+  box-sizing: border-box;
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Make all images responsive */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Prevent nav-links from overflowing */
+.nav-links {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #f4f6f8;
+  color: #333;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------------------------
+   NAVBAR
+   --------------------------- */
+.navbar {
+  background: #1b92cd;
+  padding: 0.65rem 1.25rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Brand: logo + optional name */
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.no-select {
+  -webkit-user-select: none; /* Safari */
+  -ms-user-select: none;     /* IE10+ / Edge */
+  user-select: none;         /* Modern browsers */
+}
+
+/* small circular avatar used inside navbar */
+.profile-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255,255,255,0.95);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+  display: inline-block;
+}
+
+/* Hamburger (mobile) */
+.hamburger {
+  display: none;                /* hidden on desktop */
+  font-size: 1.6rem;
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0.2rem 0.45rem;
+  border-radius: 6px;
+}
+
+/* Desktop links (default) */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+
+/* individual link */
+.nav-links li {
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.35rem 0.4rem;
+  display: inline-block;
+  transition: color 0.18s ease, background 0.18s ease;
+  border-radius: 6px;
+}
+
+.nav-links a:hover,
+.nav-links a:focus {
+  color: #ffcc00;
+  outline: none;
+  background: rgba(255,255,255,0.04);
+}
+
+/* Small touch improvement */
+.nav-links a:active {
+  transform: translateY(1px);
+}
+
+/* ---------------------------
+   HERO / PROFILE
+   --------------------------- */
+.App-header {
+  text-align: center;
+  padding: 3.5rem 1.5rem;
+  background: linear-gradient(135deg, #e6fff5, #f9fffb);
+  border-bottom: 1px solid rgba(0,0,0,0.03);
+}
+
+.profile-pic {
+  display: block;
+  margin: 0 auto 1.2rem auto;
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid white;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+
+.App-header h1 {
+  font-size: 2.6rem;
+  margin: 0.6rem 0 0.2rem;
+  color: #1a3c34;
+}
+
+.App-header p {
+  font-size: 1.05rem;
+  color: #3a6351;
+  margin: 0;
+}
+
+/* ---------------------------
+   SECTIONS & HEADINGS
+   --------------------------- */
+section {
+  padding: 3rem 8%;
+}
+
+@media (min-width: 1200px) {
+  section { padding: 3rem 12%; }
+}
+
+h2 {
+  color: #007acc;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+/* ---------------------------
+   PROJECT LIST (cards)
+   --------------------------- */
+.project-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+}
+
+.project-item {
+  position: relative; /* required for overlay */
+  border: 1px solid #e6e9ec;
+  border-radius: 12px;
+  padding: 1rem;
+  width: 100%;
+  max-width: 280px;
+  background: #fff;
+  box-shadow: 0 6px 22px rgba(20,40,60,0.06);
+  text-align: center;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.project-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 36px rgba(20,40,60,0.10);
+}
+
+/* overlay text at bottom */
+.project-item::after {
+  content: "Go in detail →";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.62);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+  padding: 0.55rem;
+  opacity: 0;
+  transform: translateY(100%);
+  transition: all 0.28s ease;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+.project-item:hover::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.project-item img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 0.9rem;
+}
+
+/* ---------------------------
+   PROJECT DETAILS / SLIDER
+   --------------------------- */
+.project-details {
+  padding: 3rem 8%;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.project-slider {
+  max-width: 900px;
+  margin: 0 auto 2rem;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+.project-slider img {
+  width: 100%;
+  max-height: 540px;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(10,30,60,0.12);
+  transition: transform 0.28s ease;
+}
+
+.project-slider img:hover {
+  transform: scale(1.02);
+}
+
+.project-description {
+  font-size: 1.05rem;
+  margin: 1.25rem auto;
+  max-width: 900px;
+  line-height: 1.6;
+  color: #444;
+  text-align: left;
+}
+
+/* Tech pills & actions */
+.tech-title {
+  margin-top: 2rem;
+  font-size: 1.15rem;
+  color: #007acc;
+  text-align: center;
+}
+
+.tech-stack {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin: 1rem 0 2rem;
+}
+
+.tech-pill {
+  background: #e9f6ff;
+  padding: 0.45rem 0.95rem;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #0073b8;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+  transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.tech-pill:hover {
+  transform: translateY(-3px);
+  background: #007acc;
+  color: #fff;
+}
+
+/* buttons group */
+.project-actions {
+  margin-top: 1.8rem;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1.15rem;
+  background: #007acc;
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: background 0.18s ease, transform 0.12s ease;
+}
+
+.btn:hover { background: #005b99; transform: translateY(-2px); }
+
+/* ---------------------------
+   WORK EXPERIENCE (cards / detail)
+   --------------------------- */
+.project-list-mphasis {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.project-list-mphasis .project-item {
+  max-width: 1100px;
+  width: 100%;
+  padding: 2rem;
+  margin: 0;
+  border-radius: 14px;
+}
+
+.project-list-mphasis img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  margin-bottom: 1rem;
+}
+
+/* WorkExp page layout */
+.workexp-details {
+  padding: 3rem 8%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.workexp-card {
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(10,30,60,0.06);
+  text-align: center;
+}
+
+/* WorkExp card pieces */
+.workexp-card img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+
+.workexp-role { font-size: 1.25rem; font-weight: 700; color: #007acc; margin-bottom: 0.4rem; }
+.workexp-company { font-size: 1.05rem; color: #333; margin-bottom: 0.25rem; }
+.workexp-dates { font-size: 0.95rem; color: #666; margin-bottom: 0.8rem; }
+.workexp-desc { font-size: 1rem; color: #444; line-height: 1.6; }
+
+/* ---------------------------
+   FOOTER
+   --------------------------- */
+footer {
+  text-align: center;
+  padding: 1rem;
+  background: #007acc;
+  color: white;
+  margin-top: 2rem;
+}
+
+/* ---------------------------
+   RESPONSIVE RULES
+   --------------------------- */
+@media (max-width: 1100px) {
+  .project-slider { max-width: 780px; }
+  .project-description { max-width: 780px; }
+}
+
+@media (max-width: 920px) {
+  .project-item { max-width: 320px; }
+}
+
+/* MOBILE (hamburger + hidden nav) */
+@media (max-width: 768px) {
+  .hamburger { display: block; }
+
+  /* hide the desktop nav by default on mobile; the `.open` class will show it */
+  .nav-links {
+    position: absolute;
+    top: 56px;
+    right: 12px;
+    background: #007acc;
+    flex-direction: column;
+    width: 220px;
+    padding: 0.75rem;
+    margin: 0;
+    display: none;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.18);
   }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links li + li { margin-top: 0.35rem; }
+
+  .nav-links a {
+    padding: 0.5rem 0.7rem;
+    display: block;
+    border-radius: 6px;
+  }
+
+  /* compact hero */
+  .App-header { padding: 2.25rem 1.25rem; }
+  .profile-pic { width: 140px; height: 140px; margin-bottom: 1rem; }
+
+  section { padding: 2rem 6%; }
+  .project-slider img { max-height: 320px; }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* very small devices */
+@media (max-width: 420px) {
+  .profile-logo { width: 36px; height: 36px; }
+  .nav-links { width: 190px; right: 8px; top: 54px; }
+  .project-item { max-width: 100%; }
+}
+
+
+.contact-link {
+  color: #0077cc;          /* blue, like a typical link */
+  text-decoration: underline;
+  transition: color 0.2s ease-in-out;
+}
+
+.contact-link:hover {
+  color: #005999;          /* darker blue on hover */
+}
+
+
+.about-image-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.passport-pic {
+  width: 280px;       /* adjust size as you like */
+  height: auto;
+  border-radius: 12px; /* slight round corners */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+
+.research-container {
+  padding: 20px;
+  text-align: center;
+}
+
+.research-list {
   display: flex;
   flex-direction: column;
+  gap: 2rem;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.research-card {
+  width: 70%;
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  text-align: center;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.research-card img {
+  max-width: 100%;
+  border-radius: 8px;
 }
+
+.research-slider {
+  margin-bottom: 1rem;
+}
+
+.research-card h2 {
+  margin-top: 10px;
+  font-size: 1.5rem;
+}
+
+.research-card h3 {
+  color: #0077cc;
+  font-size: 1.2rem;
+}
+
