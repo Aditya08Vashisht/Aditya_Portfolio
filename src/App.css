@@ -9,6 +9,35 @@ html, body {
   overflow-x: hidden;
 }
 
+/* General headings */
+h2 {
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+  color: #1a3c34;   /* Default color (dark greenish) */
+}
+
+/* Section-specific heading overrides */
+#projects h2 {
+  color: #4b0082;   /* Indigo for Projects */
+}
+
+#workexp h2 {
+  color: #b22222;   /* Firebrick red for Work Exp */
+}
+
+#research h2 {
+  color: #0077aa;   /* Tealish for Research */
+}
+
+#hobbies h2 {
+  color: #8b008b;   /* Dark magenta for Hobbies */
+}
+
+#contact h2 {
+  color: #2e8b57;   /* Sea green for Contact */
+}
+
+
 /* Make all images responsive */
 img {
   max-width: 100%;
